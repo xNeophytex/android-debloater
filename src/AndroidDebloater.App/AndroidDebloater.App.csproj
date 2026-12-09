@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Programmversion (About-Dialog, EXE-Eigenschaften, Installer).
+         Der Release-Build ueberschreibt sie mit -p:Version=<Version>. -->
+    <Version>1.2.2</Version>
+    <!-- Icon der EXE (Taskleiste, Startmenue, Verknuepfung, Installer).
+         Quelle: make-icon.ps1 im Wurzelordner. -->
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+    <!-- Die oeffentliche Anleitung wird gebuendelt (M11): eine einzige Quelle
+         der Wahrheit, direkt aus dem Wurzelordner, ohne Kopie. Englisch und
+         Deutsch; die Hilfe waehlt sie nach der Anzeigesprache. -->
+    <AvaloniaResource Include="..\..\USER-GUIDE.md" Link="Assets\USER-GUIDE.md" />
+    <AvaloniaResource Include="..\..\USER-GUIDE.de.md" Link="Assets\USER-GUIDE.de.md" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.1.4" />
+    <PackageReference Include="Markdown.Avalonia.Tight" Version="12.0.2" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.4" />
+    <PackageReference Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3">
+      <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
+      <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AndroidDebloater.Core\AndroidDebloater.Core.csproj" />
+  </ItemGroup>
+</Project>
